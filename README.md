@@ -3,9 +3,8 @@
 A decoy Redis server that combines fast rules with an AI fallback, with switchable
 personalities and a live dashboard. The project measures how hard it is to detect.
 
-**Status: Stage 1 code complete (exact replies for basic commands, checked against real Redis).
-Stage 1 write-up (one-page brief, literature notes) in progress. Stage 2 next: SQLite logging
-and the AI fallback.**
+**Status: Stage 1 complete (exact replies for basic commands, checked against real Redis).
+Stage 2 next: SQLite logging and the AI fallback.**
 
 ## Research question
 
@@ -76,7 +75,7 @@ Compare the two files. In PowerShell: `Compare-Object (Get-Content real.txt) (Ge
 
 ## Roadmap
 
-1. **Stage 1:** foundations and bare-bones server: RESP parser, PING/SET/GET/DEL (code done; brief and literature notes pending)
+1. **Stage 1:** foundations and bare-bones server: RESP parser, PING/SET/GET/DEL (done)
 2. **Stage 2:** SQLite logging, AI fallback with response cache and spending caps
 3. **Stage 3:** mode switch, Docker Compose (real Redis, scripted fake, honeypot), personalities in YAML
 4. **Stage 4:** probe suite (20-30 probes), validated against real Redis
