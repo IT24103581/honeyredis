@@ -1,22 +1,30 @@
 import socket
 import sys
 
+FIRST_REPLY_TIMEOUT = 3.0   # wait this long for a command's first reply bytes
+EXTRA_CHUNK_TIMEOUT = 0.15  # then only this long for any further chunks
+
+
+def read_reply(s):
+    data = b""
+    s.settimeout(FIRST_REPLY_TIMEOUT)
+    try:
+        while True:
+            chunk = s.recv(4096)
+            if not chunk:
+                break
+            data += chunk
+            s.settimeout(EXTRA_CHUNK_TIMEOUT)
+    except socket.timeout:
+        pass
+    return data
+
 
 def send(port, *commands):
     s = socket.create_connection(("127.0.0.1", port))
-    s.settimeout(0.5)
     for cmd in commands:
         s.sendall(cmd)
-        data = b""
-        try:
-            while True:
-                chunk = s.recv(4096)
-                if not chunk:
-                    break
-                data += chunk
-        except socket.timeout:
-            pass
-        print(repr(cmd), "->", repr(data))
+        print(repr(cmd), "->", repr(read_reply(s)))
     s.close()
 
 
