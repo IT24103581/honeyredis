@@ -78,21 +78,30 @@ class RespParser:
     def feed(self, data):
         self._buf.extend(data)
 
-    def get_commands(self):
-        """Return every complete command currently buffered (may be empty)."""
+    def get_raw_commands(self):
+        """Return every complete command currently buffered as (args, raw) pairs.
+
+        raw is the exact bytes the client sent for that command, for logging.
+        Blank lines and empty arrays are skipped, as real Redis does.
+        """
         commands = []
         while True:
             result = _parse_one(self._buf)
             if result is None:
                 break
             args, consumed = result
+            raw = bytes(self._buf[:consumed])
             del self._buf[:consumed]
             if args:
-                commands.append(args)
+                commands.append((args, raw))
         return commands
 
+    def get_commands(self):
+        """Return every complete command currently buffered (may be empty)."""
+        return [args for args, _ in self.get_raw_commands()]
 
-# ---- encoders -------------------------------------------------------------
+
+# encoders
 
 def simple(s):
     return b"+" + s.encode() + b"\r\n"
