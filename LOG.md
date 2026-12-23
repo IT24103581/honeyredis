@@ -48,3 +48,4 @@ Format: date, what happened, cause, fix, what I learned.
   missing key, unknown command, wrong arity, INCR on a non-integer).
 - Not covered yet: `SET ... EX/NX`, `TTL`, `MULTI/EXEC`, `INFO`, `CONFIG`, `AUTH`, quoted inline
   strings, shared state between connections.
+- redis-py warns "does not support HELLO" on connect: real Redis 6+ answers HELLO, the honeypot doesn't. Detection tell; implement HELLO later (capture real reply first).
